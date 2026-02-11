@@ -24,7 +24,9 @@ from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Optional, Dict, Any
 from azure.identity import DefaultAzureCredential
-from azure.monitor.query import LogsQueryClient, MetricsQueryClient
+from azure.monitor.query import LogsQueryClient
+# MetricsQueryClient is not available in azure.monitor.query
+# from azure.monitor.query import LogsQueryClient, MetricsQueryClient
 from azure.mgmt.securityinsight import SecurityInsights
 from azure.mgmt.loganalytics import LogAnalyticsManagementClient
 from mcp.server.fastmcp import FastMCP
@@ -45,7 +47,8 @@ class AzureServicesContext:
 
     credential: Optional[DefaultAzureCredential]
     logs_client: Optional[LogsQueryClient]
-    metrics_client: Optional[MetricsQueryClient]
+    # MetricsQueryClient is not available in azure.monitor.query
+    metrics_client: Optional[Any]
     security_insights_client: Optional[SecurityInsights]
     loganalytics_client: Optional[LogAnalyticsManagementClient]
     workspace_id: str
@@ -100,7 +103,8 @@ async def azure_services_lifespan(
 
         # Create the Azure Monitor clients
         logs_client = LogsQueryClient(credential)
-        metrics_client = MetricsQueryClient(credential)
+        # MetricsQueryClient is not available, set to None
+        metrics_client = None
 
         # Create the Security Insights client
         security_insights_client = SecurityInsights(
